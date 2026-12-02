@@ -1,4 +1,10 @@
 import type { AtlClient } from "./client.js";
+import {
+  assertHttpsOrLocalhost,
+  assertNoRedirect,
+  assertUrlHostMatchesSeller,
+  readResponseTextCapped,
+} from "./http.js";
 import { isScoreableTxHash } from "./policy.js";
 import type { ConsultResponse, SettlementResponse } from "./types.js";
 
@@ -83,8 +89,12 @@ export async function withAtl<T = unknown>(
   };
   if (consult) headers["X-ATL-Consult-Id"] = consult.consultId;
 
-  const response = await fetchImpl(url, { method: "GET", headers });
-  const text = await response.text();
+  assertHttpsOrLocalhost(url);
+  assertUrlHostMatchesSeller(url, opts.seller);
+
+  const response = await fetchImpl(url, { method: "GET", headers, redirect: "manual" });
+  assertNoRedirect(response);
+  const text = await readResponseTextCapped(response);
   let body: T;
   try {
     body = JSON.parse(text) as T;

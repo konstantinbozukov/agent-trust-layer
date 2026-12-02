@@ -1,6 +1,6 @@
 {
   "name": "@konstantinbozukov/agent-trust-layer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "ATL v0.1 — agent trust consult before spend (core + withAtl)",
   "type": "module",
   "main": "./dist/index.js",
