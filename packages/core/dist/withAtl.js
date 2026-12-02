@@ -1,3 +1,4 @@
+import { assertHttpsOrLocalhost, assertNoRedirect, assertUrlHostMatchesSeller, readResponseTextCapped, } from "./http.js";
 import { isScoreableTxHash } from "./policy.js";
 function parseTxHash(res, body) {
     const headerTx = res.headers.get("x-payment-response") ||
@@ -42,8 +43,11 @@ export async function withAtl(fetchImpl, url, opts) {
     };
     if (consult)
         headers["X-ATL-Consult-Id"] = consult.consultId;
-    const response = await fetchImpl(url, { method: "GET", headers });
-    const text = await response.text();
+    assertHttpsOrLocalhost(url);
+    assertUrlHostMatchesSeller(url, opts.seller);
+    const response = await fetchImpl(url, { method: "GET", headers, redirect: "manual" });
+    assertNoRedirect(response);
+    const text = await readResponseTextCapped(response);
     let body;
     try {
         body = JSON.parse(text);
