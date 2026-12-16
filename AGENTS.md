@@ -6,7 +6,7 @@ This file is for Cursor agents working in `konstantinbozukov/agent-trust-layer`.
 
 Agent Trust Layer (ATL) v0.1 is a small open protocol and reference library. An agent calls `consult` before an x402-style payment, then `recordSettlement` appends the payment to a local ledger. The ledger count drives a stub score (`50 + 10 * settlementCount`, capped at 100).
 
-The normative text is [`spec/v0.1.md`](spec/v0.1.md) (status: draft). The npm package version (`0.1.1`) and the protocol `version` field (`0.1.0` in `packages/core/src/types.ts`) are different on purpose. [`tests/compat`](tests/compat) is the conformance suite the spec points at.
+The normative text is [`spec/v0.1.md`](spec/v0.1.md) (status: draft). The npm package version (`0.1.2`) and the protocol `version` field (`0.1.0` in `packages/core/src/types.ts`) are different on purpose. [`tests/compat`](tests/compat) is the conformance suite the spec points at.
 
 This repository is a library plus a reference Express middleware. It does not host a website, database, or cloud app.
 
@@ -61,7 +61,7 @@ There is no watch script and no dev server in this repo.
 Nothing in this repo deploys automatically.
 
 - CI: `.github/workflows/ci.yml` runs `npm ci --ignore-scripts` and `npm test` on push/PR to `master`/`main` (Node 22 on ubuntu-latest).
-- `@konstantinbozukov/agent-trust-layer@0.1.1` is published on the public npm registry. The unscoped name `agent-trust-layer` remains a different project (see `docs/AUDIT.md`). Do not publish from an agent session.
+- `@konstantinbozukov/agent-trust-layer@0.1.2` is published on the public npm registry. The unscoped name `agent-trust-layer` remains a different project (see `docs/AUDIT.md`). Do not publish from an agent session.
 - Further releases: [`docs/PUBLISH.md`](docs/PUBLISH.md) — `npm login`, then `npm publish --access public` inside `packages/core`. `prepublishOnly` runs the TypeScript build. `publishConfig.access` is `public`.
 - `packages/core/dist` is committed (see `.gitignore`) so a git install can resolve `exports` without a local compile.
 - `@agent-trust-layer/reference-express` is not on the npm registry (`npm view` returned 404). Its `dist/` is gitignored.
@@ -73,7 +73,7 @@ Checked from this repo and from public endpoints on 2026-11-19. This code does n
 
 | Service | Role |
 |---|---|
-| npm registry | `@konstantinbozukov/agent-trust-layer@0.1.1` is on the public registry. The unscoped name `agent-trust-layer` resolves to `github.com/kauf3r/agent-trust-layer` @ `0.1.0` (published 2026-01-04), a different codebase. |
+| npm registry | `@konstantinbozukov/agent-trust-layer@0.1.2` is on the public registry. The unscoped name `agent-trust-layer` resolves to `github.com/kauf3r/agent-trust-layer` @ `0.1.0` (published 2026-01-04), a different codebase. |
 | `https://signals.edge.report` | Documented reference seller (Edge Signals). `GET /v1/atl/health` → 200 (`protocol: atl`, `version: 0.1.0`). `GET /v1/gas` without ATL header → 402 + `payment-required`, no `X-ATL-*`. With `X-ATL-Agent-Id` → 402 plus `X-ATL-Verdict` / `X-ATL-Score` / `X-ATL-Consult-Id`. `POST /v1/atl/consult` → 200 JSON. Soft headers also on `/v1/token-risk`. No-wallet demo: [atl-x402-starter](https://github.com/konstantinbozukov/atl-x402-starter). |
 | Base (`eip155:8453`) | Default `network` in the spec and in `DEFAULT_NETWORK`. No chain SDK, RPC URL, or wallet code is in this repo. |
 
@@ -107,5 +107,5 @@ Keep protocol shape changes in `spec/v0.1.md` and the compat tests together. Shi
 - Do not hand-edit `packages/core/dist`. Rebuild with `npm run build` when `src/` changes and commit the result only as part of a deliberate core change. Consumers install that `dist/`.
 - Do not commit local ledger files such as `atl-ledger.jsonl`. They are payment history. `.gitignore` does not currently ignore `*.jsonl`.
 - There is no database, migration, store config, or production dataset in this repo. Do not add one as a drive-by.
-- Do not retarget `packages/core/package.json` `publishConfig`, the package name, or dependency ranges unless the task is specifically a release. The reference package depends on `@konstantinbozukov/agent-trust-layer@0.1.1`, and inside this workspace npm links that to `packages/core`.
+- Do not retarget `packages/core/package.json` `publishConfig`, the package name, or dependency ranges unless the task is specifically a release. The reference package depends on `@konstantinbozukov/agent-trust-layer@0.1.2`, and inside this workspace npm links that to `packages/core`.
 - `signals.edge.report` is a live host outside this repository. Changing this library does not deploy it.

@@ -8,7 +8,7 @@
 
 Spec + TypeScript reference + compat tests. MIT. Anyone can implement ATL v0.1 — pass [`tests/compat`](./tests/compat/) and you are compatible.
 
-> **npm name:** Install **`@konstantinbozukov/agent-trust-layer`** (currently **0.1.1** on the public registry). The unscoped name [`agent-trust-layer`](https://www.npmjs.com/package/agent-trust-layer) on the public registry is a **different** project (maintainer `kauf3r`), not this repository.
+> **npm name:** Install **`@konstantinbozukov/agent-trust-layer`** (currently **0.1.2** on the public registry). The unscoped name [`agent-trust-layer`](https://www.npmjs.com/package/agent-trust-layer) on the public registry is a **different** project (maintainer `kauf3r`), not this repository.
 
 ## Why this exists
 

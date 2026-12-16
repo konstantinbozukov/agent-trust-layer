@@ -2,7 +2,7 @@
 
 Package lives at `packages/core` as **`@konstantinbozukov/agent-trust-layer`**.
 
-**Current public release:** `@konstantinbozukov/agent-trust-layer@0.1.1` is on the npm registry. Install with:
+**Current public release:** `@konstantinbozukov/agent-trust-layer@0.1.2` is on the npm registry. Install with:
 
 ```bash
 npm i @konstantinbozukov/agent-trust-layer
